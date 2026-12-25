@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="FastEndpoints" Version="7.0.0" />
+    <ProjectReference Include="../ForexExecution.Validation/ForexExecution.Validation.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+Page, .page, .action-bar {
+  background-color: #f4f3ef;
+  color: #182622;
+}
+.content { padding: 20; }
+.heading { font-size: 32; font-weight: bold; }
+.muted { color: #485e56; }
+.intro { margin: 5 0 12; font-size: 14; }
+.side { margin-bottom: 12; }
+.side Button { border-radius: 9; background-color: #e1e7de; color: #182622; margin: 3; min-height: 46; }
+.side Button.selected { background-color: #173f33; color: #ffffff; font-weight: bold; }
+.field-label { font-size: 13; font-weight: bold; margin-top: 5; }
+.input { background-color: #ffffff; color: #182622; border-radius: 8; border-width: 1; border-color: #cad6cd; margin: 4 0 10; padding: 9 12; min-height: 44; }
+.primary { background-color: #173f33; color: #ffffff; border-radius: 10; font-weight: bold; min-height: 48; margin: 8 0; }
+.primary:disabled { opacity: 0.55; }
+.result { background-color: #dceedd; border-radius: 10; padding: 14; margin: 8 0; }
+.result.fail { background-color: #f7e1d9; }
+.result-title { font-size: 18; font-weight: bold; }
+.position { font-size: 24; font-weight: bold; }
+.request-error { color: #963a26; margin-top: 6; }
+.note { font-size: 13; margin: 8 0 12; }
+.toolbar { margin-bottom: 10; }
+.secondary { background-color: #e1e7de; color: #182622; border-radius: 9; min-height: 44; margin: 3; }

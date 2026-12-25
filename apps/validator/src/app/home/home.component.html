@@ -1,0 +1,99 @@
+<ActionBar [title]="settingsOpen() ? 'Settings' : 'ForexExecution Validator'" class="action-bar"></ActionBar>
+@if (settingsOpen()) {
+  <ScrollView class="page">
+    <StackLayout class="content">
+      <Label text="Risk default" class="heading"></Label>
+      <Label text="USD is the only supported account currency." class="muted intro" textWrap="true"></Label>
+      <Label text="Default risk (% of equity)" class="field-label"></Label>
+      <TextField [(ngModel)]="riskDraft" accessibilityLabel="Default risk percent" keyboardType="decimal" autocorrect="false" class="input"></TextField>
+      @if (maxRiskPercent(); as cap) {
+        <Label [text]="'Validator cap ' + cap + '% of equity.'" class="muted note" textWrap="true"></Label>
+      } @else {
+        <Label text="The validator must be ready before saving a risk default." class="muted note" textWrap="true"></Label>
+      }
+      @if (settingsError()) {
+        <Label [text]="settingsError()" textWrap="true" class="request-error"></Label>
+      }
+      <Button text="Save risk default" (tap)="saveSettings()" [isEnabled]="maxRiskPercent() !== null" class="primary"></Button>
+      <Label text="Strategy" class="heading"></Label>
+      <Label [text]="'Active: ' + activeTitle()" textWrap="true"></Label>
+      @for (slot of slots; track slot) {
+        <Button [text]="slot === selectedSlot() ? 'Viewing ' + strategyLabel(slot) : 'View ' + strategyLabel(slot)"
+          (tap)="viewStrategy(slot)" class="secondary"></Button>
+      }
+      <Label [text]="currentStrategyDescription()" class="muted note" textWrap="true"></Label>
+      <Label text="Strategy title" class="field-label"></Label>
+      <TextField [ngModel]="strategyTitle" (ngModelChange)="strategyTitle = $event; cancelImport()"
+        accessibilityLabel="Strategy title" maxLength="60" class="input"></TextField>
+      <Label text="Strategy JSON" class="field-label"></Label>
+      <TextView [ngModel]="strategyJson" (ngModelChange)="strategyJson = $event; cancelImport()"
+        accessibilityLabel="Strategy JSON" autocorrect="false" autocapitalizationType="none"
+        maxLength="1025" height="180" class="input"></TextView>
+      <Button text="Preview edits or import" (tap)="previewImport()" class="primary"></Button>
+      <Button text="Activate saved strategy" (tap)="selectStrategy()" class="secondary"></Button>
+      <Button text="Reset to standard rules and activate" (tap)="resetStrategy()" class="secondary"></Button>
+      <Button text="Copy saved strategy JSON" (tap)="copyStrategy()" class="secondary"></Button>
+      @if (importPreview(); as preview) {
+        <Label [text]="'Save and activate ' + strategyTitle + '?'" class="field-label" textWrap="true"></Label>
+        <Label [text]="'Saved rules: ' + currentStrategyDescription()" textWrap="true"></Label>
+        <Label [text]="'Proposed rules: ' + describe(preview)" textWrap="true"></Label>
+        <Button text="Confirm save and activate" (tap)="confirmImport()" class="primary"></Button>
+        <Button text="Cancel preview" (tap)="cancelImport()" class="secondary"></Button>
+      }
+      <Label [text]="strategyError()" class="request-error" textWrap="true"></Label>
+      <Label [text]="strategyMessage()" class="muted note" textWrap="true"></Label>
+      <Button text="Back to trade" (tap)="closeSettings()" class="secondary"></Button>
+    </StackLayout>
+  </ScrollView>
+} @else {
+<ScrollView class="page">
+  <StackLayout class="content">
+    <Label text="EUR/USD" class="heading"></Label>
+    <Label [text]="'Strategy: ' + activeTitle()" class="muted note" textWrap="true"></Label>
+    @if (startupStatus() === 'starting') {
+      <Label text="Starting validator… You can enter your trade now." class="muted note" textWrap="true"></Label>
+    } @else if (startupStatus() === 'unavailable') {
+      <Label text="The validator did not become ready in time. Your inputs are still here." class="request-error" textWrap="true"></Label>
+      <Button text="Retry" (tap)="retry()" class="secondary"></Button>
+    }
+    <Label text="Enter prices from your chart. USD is the only supported account currency." class="muted intro" textWrap="true"></Label>
+
+    <GridLayout columns="*, *" class="toolbar">
+      <Button col="0" text="New check" (tap)="newCheck()" class="secondary"></Button>
+      <Button col="1" text="Settings" (tap)="openSettings()" class="secondary"></Button>
+    </GridLayout>
+
+    <GridLayout columns="*, *" class="side">
+      <Button col="0" text="Buy" (tap)="chooseSide('buy')" [class.selected]="side() === 'buy'" [accessibilityLabel]="side() === 'buy' ? 'Buy, selected' : 'Buy'"></Button>
+      <Button col="1" text="Sell" (tap)="chooseSide('sell')" [class.selected]="side() === 'sell'" [accessibilityLabel]="side() === 'sell' ? 'Sell, selected' : 'Sell'"></Button>
+    </GridLayout>
+
+    @for (field of fields; track field[0]) {
+      <Label [text]="field[0] === 'accountEquity' || field[0] === 'proposedRisk' ? field[1] + ' (USD)' : field[1]" class="field-label"></Label>
+      <TextField [ngModel]="input[field[0]]" (ngModelChange)="edit(field[0], $event)" [accessibilityLabel]="field[1]" keyboardType="decimal" autocorrect="false" class="input"></TextField>
+    }
+
+    <Button [text]="busy() ? 'Checking…' : 'Check Trade'" (tap)="check()" [isEnabled]="!busy()" class="primary"></Button>
+
+    @if (result(); as check) {
+      <StackLayout class="result" [class.fail]="!check.isValid">
+        <Label [text]="check.isValid ? 'Pass' : 'Fail'" class="result-title"></Label>
+        @if (check.sizing; as size) {
+          <Label [text]="(size.positionUnits | number:'1.0-0') + ' EUR units'" class="position"></Label>
+          <Label [text]="'Estimated risk $' + (size.estimatedRisk | number:'1.2-2')" class="muted"></Label>
+        }
+        @for (issue of check.errors; track $index) {
+          <Label [text]="label(issue.field) + ' · ' + issue.message" textWrap="true"></Label>
+        }
+      </StackLayout>
+    }
+    @if (requestError()) {
+      <Label [text]="requestError()" class="request-error" textWrap="true"></Label>
+    }
+
+    <Label text="Check Trade sends your side, entry, stop loss, take profit, equity, and planned risk in USD, with EUR/USD and USD identifiers. When custom rules are active, it also sends those rules. The server processes these values for this check." class="muted note" textWrap="true"></Label>
+    <Label text="A pass means the entered setup meets the checks. Current market price, fills and profitability are outside this check." class="muted note" textWrap="true"></Label>
+
+  </StackLayout>
+</ScrollView>
+}

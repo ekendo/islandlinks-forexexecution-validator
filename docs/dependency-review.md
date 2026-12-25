@@ -1,0 +1,5 @@
+# Source dependency and security review
+
+The source release ships project text and lockfiles. It downloads dependencies at build time. The previous npm audit and bundle inspection identified remaining build-only Git tooling advisories and NativeScript selector parsing advisories. Review the generated npm audit JSON for the exact locked dependency graph. Use an isolated build runner with no deployment credentials. Avoid serving development tooling on public interfaces and keep imported user input out of CSS parsing.
+
+FastEndpoints is MIT and FluentValidation is Apache-2.0. The NativeScript starter and the pinned NativeScript Android upstream source are Apache-2.0. Angular, NativeScript, npm build tooling, NuGet packages and Gradle dependencies carry their respective licenses. A generated dependency inventory accompanies the private verification run. Unresolved metadata for downloaded build tooling and native binary source correspondence are recorded separately from the source files licensed here. Review the complete binary notices before distributing any compiled output.

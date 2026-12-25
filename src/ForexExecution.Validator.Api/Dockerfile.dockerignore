@@ -1,0 +1,10 @@
+**
+!Directory.Build.props
+!src/
+!src/ForexExecution.Validation/
+!src/ForexExecution.Validation/*.cs
+!src/ForexExecution.Validation/*.csproj
+!src/ForexExecution.Validator.Api/
+!src/ForexExecution.Validator.Api/*.cs
+!src/ForexExecution.Validator.Api/*.csproj
+!src/ForexExecution.Validator.Api/appsettings.json

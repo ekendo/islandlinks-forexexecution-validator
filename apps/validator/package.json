@@ -1,0 +1,37 @@
+{
+  "name": "forexexecution-validator",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/main.ts",
+  "scripts": {
+    "android:build": "ns build android",
+    "android:tester": "VALIDATOR_BUILD_PROFILE=hosted ns build android",
+    "test": "node --experimental-transform-types --test tests/*.test.mjs",
+    "android:run": "ns run android",
+    "typecheck": "ngc --noEmit"
+  },
+  "dependencies": {
+    "@angular/animations": "22.3.4",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-browser-dynamic": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@nativescript/angular": "~22.0.0",
+    "@nativescript/core": "~9.1.0",
+    "rxjs": "~7.8.0",
+    "zone.js": "~0.16.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@nativescript/types": "~9.0.0",
+    "@nativescript/webpack": "~5.0.25",
+    "@ngtools/webpack": "22.3.2",
+    "typescript": "~6.0.0",
+    "nativescript": "9.1.2",
+    "@nativescript/android": "9.1.3"
+  }
+}

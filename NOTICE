@@ -1,0 +1,16 @@
+ForexExecution Validator
+
+This product includes source adapted from the NativeScript Angular starter
+(NativeScript App Templates, https://github.com/NativeScript/nativescript-app-templates),
+under the Apache License, Version 2.0. The original license is retained at
+apps/validator/LICENSE.starter and the complete project license is in LICENSE.
+
+The starter's build configuration, Android resources and application shell
+were modified for Validator trade checks, Android network profiles and local
+strategies. The public-source snapshot replaces starter artwork with simple
+vector resources. NativeScript trademarks and logos remain subject to their
+respective owners' rights.
+
+npm, NuGet and Android/Gradle dependencies are retrieved by the build. Their
+source packages, native libraries and license files are not vendored in this
+source distribution. Their licenses apply separately. See docs/dependency-review.md.

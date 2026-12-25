@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/ForexExecution.Validation/ForexExecution.Validation.csproj" />
+  <Project Path="src/ForexExecution.Validator.Api/ForexExecution.Validator.Api.csproj" />
+  <Project Path="tests/ForexExecution.Tests/ForexExecution.Tests.csproj" />
+</Solution>
